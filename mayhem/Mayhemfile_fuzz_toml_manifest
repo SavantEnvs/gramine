@@ -1,0 +1,11 @@
+project: savantenvs/gramine
+target: fuzz_toml_manifest
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_toml_manifest/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_toml_manifest
+    libfuzzer: true
+    timeout: 5

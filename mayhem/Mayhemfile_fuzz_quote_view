@@ -1,0 +1,11 @@
+project: savantenvs/gramine
+target: fuzz_quote_view
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_quote_view/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_quote_view
+    libfuzzer: true
+    timeout: 5
