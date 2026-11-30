@@ -1,0 +1,11 @@
+project: savantenvs/gramine
+target: fuzz_sgx_untrusted_ptr
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_sgx_untrusted_ptr/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_sgx_untrusted_ptr
+    libfuzzer: true
+    timeout: 5

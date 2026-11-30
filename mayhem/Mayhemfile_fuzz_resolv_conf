@@ -1,0 +1,11 @@
+project: savantenvs/gramine
+target: fuzz_resolv_conf
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_resolv_conf/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_resolv_conf
+    libfuzzer: true
+    timeout: 5

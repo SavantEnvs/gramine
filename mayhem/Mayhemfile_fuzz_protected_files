@@ -1,0 +1,11 @@
+project: savantenvs/gramine
+target: fuzz_protected_files
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_protected_files/testsuite
+
+cmds:
+  - cmd: /mayhem/fuzz_protected_files
+    libfuzzer: true
+    timeout: 5
